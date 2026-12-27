@@ -5,29 +5,81 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>مهیار استاجی | مدیر محصول</title>
   <style>
-    body { font-family: Tahoma, sans-serif; max-width: 800px; margin: 60px auto; padding: 20px; line-height: 1.8; color: #222; }
-    h1 { font-size: 32px; margin-bottom: 5px; }
-    h2 { font-size: 20px; color: #666; font-weight: normal; margin-top: 0; }
-    .card { border: 1px solid #ddd; border-radius: 12px; padding: 20px; margin-top: 30px; }
+    * { box-sizing: border-box; }
+    body { font-family: Tahoma, sans-serif; margin: 0; line-height: 1.8; color: #222; background: #f8f9fa; }
+    header { background: #111; color: white; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; }
+    header .logo { font-weight: bold; font-size: 18px; }
+    nav a { color: white; text-decoration: none; margin-right: 20px; font-size: 15px; }
+    nav a:hover { color: #7dd3fc; }
+    main { max-width: 900px; margin: 0 auto; padding: 24px; }
+    .hero { text-align: center; padding: 60px 20px; }
+    .hero h1 { font-size: 40px; margin-bottom: 8px; }
+    .hero p { font-size: 18px; color: #555; }
+    .card { background: white; border-radius: 14px; padding: 24px; margin-top: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .card h3 { margin-top: 0; }
+    .tag { display: inline-block; background: #e0f2fe; color: #075985; padding: 4px 12px; border-radius: 20px; font-size: 13px; margin: 4px; }
+    footer { text-align: center; padding: 30px; color: #777; font-size: 14px; }
+    a.btn { display: inline-block; background: #111; color: white; padding: 10px 24px; border-radius: 8px; text-decoration: none; margin-top: 16px; }
   </style>
 </head>
 <body>
-  <h1>مهیار استاجی</h1>
-  <h2>مدیر محصول | صورتحساب الکترونیک، یکپارچه‌سازی سامانه‌ها، B2B SaaS</h2>
 
-  <div class="card">
+<header>
+  <div class="logo">مهیار استاجی</div>
+  <nav>
+    <a href="#home">خانه</a>
+    <a href="#about">درباره من</a>
+    <a href="#experience">تجربه‌ها</a>
+    <a href="#projects">پروژه‌ها</a>
+    <a href="#contact">تماس</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <h1>مهیار استاجی</h1>
+    <p>مدیر محصول | صورتحساب الکترونیک، یکپارچه‌سازی سامانه‌ها، B2B SaaS</p>
+    <a class="btn" href="#projects">دیدن پروژه‌ها</a>
+  </section>
+
+  <section class="card" id="about">
     <h3>درباره من</h3>
-    <p>مدیر محصول با تمرکز بر صورتحساب الکترونیک، یکپارچه‌سازی سامانه‌های مالیاتی و ساخت ابزارهای B2B. این سایت در حال ساخت است و به‌زودی کامل می‌شود.</p>
-  </div>
+    <p>مدیر محصول با تمرکز بر صورتحساب الکترونیک، اتصال سامانه‌های مالیاتی و ساخت ابزارهای کسب‌وکاری. در این سایت تجربه‌ها، تصمیم‌های محصولی و پروژه‌هایم را به‌صورت زنده نمایش می‌دهم — این صفحه خودش رزومه‌ی من است.</p>
+    <div>
+      <span class="tag">Product Management</span>
+      <span class="tag">Electronic Invoicing</span>
+      <span class="tag">B2B SaaS</span>
+      <span class="tag">System Integration</span>
+      <span class="tag">PRD</span>
+      <span class="tag">OKR</span>
+    </div>
+  </section>
 
-  <div class="card">
-    <h3>تجربه‌ها</h3>
-    <p>به‌زودی اضافه می‌شود...</p>
-  </div>
+  <section class="card" id="experience">
+    <h3>تجربه‌های کاری</h3>
+    <p><strong>مدیر محصول — صورتحساب الکترونیک</strong></p>
+    <p>تمرکز روی اتصال کسب‌وکارها به سامانه مؤدیان، صورتحساب الکترونیک و بهبود تجربه کاربری پنل‌ها و فرایندها.</p>
+    <p style="color:#888">اطلاعات کامل‌تر به‌زودی اضافه می‌شود...</p>
+  </section>
 
-  <div class="card">
-    <h3>محصولات و پروژه‌ها</h3>
-    <p>به‌زودی اضافه می‌شود...</p>
-  </div>
+  <section class="card" id="projects">
+    <h3>پروژه‌ها و محصولات</h3>
+    <p><strong>PM OS — برد کاری مدیر محصول</strong></p>
+    <p>ابزار شخصی برای مدیریت تسک‌ها، یادآوری‌ها، تقویم و تصمیم‌های محصولی. در حال ساخت است.</p>
+    <p style="color:#888">پروژه‌های بعدی به‌زودی اضافه می‌شود...</p>
+  </section>
+
+  <section class="card" id="contact">
+    <h3>تماس</h3>
+    <p>برای همکاری، مشاوره محصول یا صحبت درباره صورتحساب الکترونیک، از طریق لینکدین یا ایمیل در تماس باش.</p>
+    <p>
+      <a href="https://www.linkedin.com" target="_blank">لینکدین</a> |
+      <a href="mailto:hello@mahyarestaji.ir">hello@mahyarestaji.ir</a>
+    </p>
+  </section>
+</main>
+
+<footer>© مهیار استاجی — ساخته‌شده با وایب‌کدینگ</footer>
+
 </body>
 </html>
