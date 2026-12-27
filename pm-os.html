@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PM OS | مهیار استاجی</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Tahoma, sans-serif; margin: 0; line-height: 1.8; color: #222; background: #f8f9fa; }
+    header { background: #111; color: white; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+    header a { color: white; text-decoration: none; margin-right: 20px; font-size: 15px; }
+    header a:hover { color: #7dd3fc; }
+    main { max-width: 900px; margin: 0 auto; padding: 24px; }
+    .card { background: white; border-radius: 14px; padding: 24px; margin-top: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    input[type="text"] { width: 70%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-family: inherit; font-size: 15px; }
+    button { padding: 12px 20px; background: #111; color: white; border: none; border-radius: 8px; cursor: pointer; font-family: inherit; }
+    button:hover { background: #333; }
+    ul { list-style: none; padding: 0; margin-top: 20px; }
+    li { display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; padding: 12px 16px; border-radius: 8px; margin-bottom: 10px; }
+    li.done span { text-decoration: line-through; color: #888; }
+    .del { background: #dc2626; padding: 6px 12px; font-size: 13px; }
+    .check { background: #16a34a; padding: 6px 12px; font-size: 13px; margin-left: 8px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div><strong>PM OS</strong></div>
+  <nav>
+    <a href="index.html">خانه</a>
+    <a href="index.html#projects">پروژه‌ها</a>
+  </nav>
+</header>
+
+<main>
+  <h1>برد کاری امروز من</h1>
+  <p>تسک‌هات رو بنویس، انجام‌شده‌ها رو تیک بزن. همه‌چیز روی همین مرورگر ذخیره می‌شه.</p>
+
+  <div class="card">
+    <input type="text" id="taskInput" placeholder="تسک جدید بنویس... مثلاً: جلسه OKR ساعت ۱۰">
+    <button onclick="addTask()">اضافه کن</button>
+    <ul id="taskList"></ul>
+    <p id="emptyMsg" style="color:#888">هنوز تسکی نداری. یک تسک اضافه کن 👆</p>
+  </div>
+</main>
+
+<script>
+  let tasks = JSON.parse(localStorage.getItem('pmos-tasks') || '[]');
+
+  function save() {
+    localStorage.setItem('pmos-tasks', JSON.stringify(tasks));
+  }
+
+  function render() {
+    const list = document.getElementById('taskList');
+    list.innerHTML = '';
+    document.getElementById('emptyMsg').style.display = tasks.length ? 'none' : 'block';
+
+    tasks.forEach((task, index) => {
+      const li = document.createElement('li');
+      if (task.done) li.className = 'done';
+
+      li.innerHTML = `
+        <span>${task.text}</span>
+        <div>
+          <button class="check" onclick="toggleTask(${index})">✓ انجام شد</button>
+          <button class="del" onclick="deleteTask(${index})">حذف</button>
+        </div>
+      `;
+      list.appendChild(li);
+    });
+  }
+
+  function addTask() {
+    const input = document.getElementById('taskInput');
+    const text = input.value.trim();
+    if (!text) return;
+    tasks.push({ text: text, done: false });
+    input.value = '';
+    save();
+    render();
+  }
+
+  function toggleTask(index) {
+    tasks[index].done = !tasks[index].done;
+    save();
+    render();
+  }
+
+  function deleteTask(index) {
+    tasks.splice(index, 1);
+    save();
+    render();
+  }
+
+  document.getElementById('taskInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') addTask();
+  });
+
+  render();
+</script>
+
+</body>
+</html>
