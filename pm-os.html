@@ -139,6 +139,30 @@
   });
 
   render();
+    function giveAdvice() {
+    const el = document.getElementById('advisorText');
+    if (!tasks.length) {
+      el.textContent = 'تسکی نداری. از بالا یک تسک اضافه کن، مثلاً: جلسه OKR ساعت ۱۰.';
+      return;
+    }
+
+    const remaining = tasks.filter(t => !t.done);
+    const meetings = tasks.filter(t => t.category === 'جلسه' && !t.done);
+    const decisions = tasks.filter(t => t.category === 'تصمیم' && !t.done);
+
+    if (!remaining.length) {
+      el.textContent = 'آفرین! همه‌ی تسک‌ها انجام شدن. حالا وقتشه لاگ تصمیم‌ها رو در decisions.html به‌روز کنی.';
+    } else if (decisions.length) {
+      el.textContent = `یک تسک از نوع «تصمیم» باز داری: «${decisions[0].text}». پیشنهاد: امروز یک تصمیم کوچک رو نهایی کن و دلیلش رو بنویس.`;
+    } else if (meetings.length) {
+      el.textContent = `جلسه‌ی باز داری: «${meetings[0].text}». پیشنهاد: قبلش ۱۰ دقیقه اهداف جلسه رو مرور کن.`;
+    } else if (remaining.length >= 5) {
+      el.textContent = `${remaining.length} تسک باز داری — زیادیه! پیشنهاد: فقط ۳ تای اول امروز رو انجام بده و بقیه رو بذار فردا.`;
+    } else {
+      el.textContent = `تسک بعدی: «${remaining[0].text}». شروعش کن؛ یک قدم کوچک بهتر از صفره.`;
+    }
+  }
+
 </script>
 
 </body>
